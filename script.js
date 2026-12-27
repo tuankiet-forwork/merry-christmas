@@ -17,7 +17,7 @@ const CONFIG = {
   letterParagraphs: [
     { text: 'Gửi Em,', isSignature: false },
     {
-      text: 'Giáng sinh năm nay anh không ước gì nhiều, chỉ ước được ở cạnh em, cùng ngắm đèn, cùng đi dạo giữa trời se lạnh.',
+      text: 'Giáng sinh năm nay anh không ước gì nhiều, chỉ ước được ở cạnh em, ăn gà luộc cùng em và nằm ôm em trong cái chăn dày bịch.',
       isSignature: false,
     },
     {
