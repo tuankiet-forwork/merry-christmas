@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas ✨</title>
+  <meta name="description" content="Một món quà Giáng sinh bất ngờ dành cho em ✨🎄" />
+  <meta property="og:title" content="Merry Christmas ✨" />
+  <meta property="og:description" content="Chạm vào ngôi sao để mở lời chúc Giáng sinh dành riêng cho em 🎄" />
+  <meta name="theme-color" content="#020806" />
+
+  <!-- Romantic Vietnamese-ready Google Fonts matching the reference style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pacifico&family=Quicksand:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main Scene Layer (blurs softly when greeting card opens) -->
+  <div id="scene-wrapper" class="scene-wrapper">
+    <!-- Fullscreen 3D particle tree, nebula floor, fireworks, stars & snowflakes -->
+    <canvas id="scene-canvas" aria-label="Cây thông Noel phát sáng"></canvas>
+
+    <!-- Clickable hotspot over the glowing star on top of the tree -->
+    <button
+      id="star-hotspot"
+      class="star-hotspot"
+      type="button"
+      aria-label="Chạm vào ngôi sao để mở thiệp"
+      title="Chạm vào ngôi sao"
+    ></button>
+
+    <!-- 3D orbiting Polaroid photos around the tree -->
+    <div id="polaroids-layer" class="polaroids-layer" aria-hidden="false"></div>
+
+    <!-- Floating "Chạm vào ngôi sao ✨" prompt pill -->
+    <button id="star-prompt" class="star-prompt" type="button" aria-label="Chạm vào ngôi sao">
+      <span class="star-prompt-text">Chạm vào ngôi sao</span>
+      <span class="star-prompt-sparkle" aria-hidden="true">✨</span>
+    </button>
+
+    <!-- Right-side glowing cursive title & looping typewriter wish -->
+    <div id="hero-title-group" class="hero-title-group">
+      <h1 id="hero-title" class="hero-title">Merry Christmas</h1>
+      <div class="hero-subtitle-wrap">
+        <span id="hero-subtitle" class="hero-subtitle"></span><span class="type-cursor">|</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-left Fullscreen Button (matching the reference video) -->
+  <button
+    id="fullscreen-btn"
+    class="icon-glass-btn fullscreen-btn"
+    type="button"
+    aria-label="Toàn màn hình"
+    title="Toàn màn hình"
+  >
+    <svg id="fs-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+      <path d="M15 4h4a1 1 0 0 1 1 1v4" />
+      <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+      <path d="M9 20H5a1 1 0 0 1-1-1v-4" />
+    </svg>
+    <svg id="fs-icon-compress" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 4v4a1 1 0 0 1-1 1H4" />
+      <path d="M20 9h-4a1 1 0 0 1-1-1V4" />
+      <path d="M15 20v-4a1 1 0 0 1 1-1h4" />
+      <path d="M4 15h4a1 1 0 0 1 1 1v4" />
+    </svg>
+  </button>
+
+  <!-- Bottom-right Music Control Pill -->
+  <button
+    id="music-btn"
+    class="music-pill"
+    type="button"
+    aria-label="Bật hoặc tắt nhạc nền"
+    title="Bật / Tắt nhạc nền"
+  >
+    <span class="music-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </span>
+    <span class="music-eq" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="music-label" class="music-label">Bật nhạc</span>
+  </button>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" src="assets/music.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- Greeting Letter Modal (unfolds when star or prompt is clicked) -->
+  <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="letter-backdrop" class="letter-backdrop"></div>
+
+    <!-- Clean top-right modal close button (never covered by Polaroids) -->
+    <button
+      id="letter-close-btn"
+      class="icon-glass-btn letter-close-btn"
+      type="button"
+      aria-label="Đóng thiệp"
+      title="Đóng thiệp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div id="letter-stage" class="letter-stage">
+      <!-- Top-left washi-taped Polaroid -->
+      <div class="card-polaroid card-polaroid-left">
+        <span class="washi-tape"></span>
+        <div class="card-polaroid-frame">
+          <img id="card-photo-left" src="assets/photos/photo5.jpg" alt="Kỷ niệm 1" />
+        </div>
+      </div>
+
+      <!-- Top-right washi-taped Polaroid -->
+      <div class="card-polaroid card-polaroid-right">
+        <span class="washi-tape"></span>
+        <div class="card-polaroid-frame">
+          <img id="card-photo-right" src="assets/photos/photo3.jpg" alt="Kỷ niệm 2" />
+        </div>
+      </div>
+
+      <!-- Unfolding Ivory Stationery Letter -->
+      <article id="letter-paper" class="letter-paper">
+        <h2 id="letter-heading" class="letter-heading">Merry Christmas</h2>
+        <div id="letter-body" class="letter-body"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Clean Photo Lightbox when user clicks a floating Polaroid -->
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="Ảnh kỷ niệm" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
